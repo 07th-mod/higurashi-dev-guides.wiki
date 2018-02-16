@@ -1,6 +1,6 @@
 > Written by @ItaloKnox
 
-In this article we are going to make a breakdown of all the installer code, written in Windows batch (``*.bat``). See the previous page for more information on how the patch is installed, the dependencies and file it uses to complete de installation.
+In this article, we are going to make a breakdown of all the installer code, written in Windows batch (``*.bat``). See the previous page for more information on how the patch is installed, the dependencies and file it uses to complete the installation.
 
 Below is a snapshot of the full code from a stable Higurashi installer release. The actual breakdown should be **below** the code.
 
@@ -131,7 +131,7 @@ del "%~2" > nul 2>&1i
 
 These two pieces of code (first one at the start, last one at the end of the script file) will handle the colored text in the installer. You can find more information about it in this [Stack Overflow question](https://stackoverflow.com/questions/4339649/how-to-have-multiple-colors-in-a-windows-batch-file/5344911#5344911).
 
-The colors are called by using ``call :colorEcho a0 "string"``, where ``a0`` is the sample color used in this example. Usually it's better to use ``echo.`` in the following line.
+The colors are called by using ``call :colorEcho a0 "string"``, where ``a0`` is the sample color used in this example. Usually, it's better to use ``echo.`` in the following line.
 
 ## timeout
 
@@ -167,7 +167,7 @@ We use ``aria2c`` because it offers us the best download speeds and flexibility.
 * ``x`` extracts the file with its full path.
 * ``-aoa`` overwrite files without the user input. Useful for applying updates.
 
-The reason we use 7-zip is because of ``lzma``. It's free, open-source and offers a higher compression compared to ``.rar`` files. The software can be easily changed to any other alternatives that support the commands above. 
+The reason we use 7-zip is that of ``lzma``. It's free, open-source and offers a higher compression compared to ``.rar`` files. The software can be easily changed to any other alternatives that support the commands above. 
 
 ## powershell
 
@@ -297,11 +297,11 @@ if exist local.txt (
     goto :update
 )
 ```
-* ``if exist local.txt`` looks for the file ``local.txt`` (that holds the information about the current version, as seen in the previous page)
+* ``if exist local.txt`` looks for the file ``local.txt`` (that holds the information about the current version, as seen on the previous page)
     * if it exists, it will compare the versions (see the next command)
     * if it doesn't exist (``else``), it will download the newest remote version available
 
-This simple code checks if the file ``local.txt`` exists and proceeds to comparing it to the file ``remote.txt`` (can be seen in the next command). If the file doesn't exist, it will proceed to download the file ``remote.txt`` and rename it to ``local.txt`` after a successful instalation.
+This simple code checks if the file ``local.txt`` exists and proceeds to compare it to the file ``remote.txt`` (can be seen in the next command). If the file doesn't exist, it will proceed to download the file ``remote.txt`` and rename it to ``local.txt`` after a successful installation.
 
 ## fc
 ```
@@ -309,6 +309,6 @@ fc remote.txt local.txt > nul
 if errorlevel 1 goto :newver
 ```
 
-In case you have a file called ``local.txt`` in the ``temp`` directory, ``fc`` will compare the file to another file called ``remote.txt`` that was downloaded pior to the comparison. The result is hidden from the user since it is irrelevant to the process. ``if errorlevel 1`` means that if the two files are different, it will use ``goto :newver`` to go to the section where it will download the newest patch. If both files are the same, the updater will return a message saying that there is nothing to update.
+In case you have a file called ``local.txt`` in the ``temp`` directory, ``fc`` will compare the file to another file called ``remote.txt`` that was downloaded prior to the comparison. The result is hidden from the user since it is irrelevant to the process. ``if errorlevel 1`` means that if the two files are different, it will use ``goto :newver`` to go to the section where it will download the newest patch. If both files are the same, the updater will return a message saying that there is nothing to update.
 
-The downside of this method is that both files can be tempered by the user to trigger the wrong result. It is a known flaw, but there is nothing to be afraid for as the user will most likely never touch it.
+The downside of this method is that both files can be tempered by the user to trigger the wrong result. It is a known flaw, but there is nothing to be afraid of as the user will most likely never touch it.
