@@ -6,8 +6,6 @@ Below is a snapshot of the full code from a stable Higurashi installer release. 
 
 Use the index below to navigate around the page:
 
-- [Technical details:](#technical-details)
-- [Installer code:](#installer-code)
 - [Installer code](#installer-code)
     - [Colored text](#colored-text)
     - [timeout](#timeout)
@@ -18,7 +16,7 @@ Use the index below to navigate around the page:
     - [xcopy](#xcopy)
     - [rmdir, mkdir and del](#rmdir-mkdir-and-del)
 - [Updater code](#updater-code)
-- [Flowchart](#flowchart)
+    - [Flowchart](#flowchart)
     - [if exist](#if-exist)
     - [fc](#fc)
 
