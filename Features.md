@@ -5,7 +5,7 @@ Here is the list of the main features in out patches. Each feature should later 
 |--|--|
 |Voices from PS2 and PS3 versions|@enumag (voice insertion script), @ItaloKnox (main work)|
 |Backgrounds, sprites and CGs from PS3|@Grelo, @IriPM|
-|Sunset and night sprite variants|@Grelo, @IriPM|
+|Weather sprites|@Grelo, @IriPM|
 |Updated MG sprites|@jwgrlrrajn|
 |ADV-mode|@enumag (automatic script), @Grelo (text background image)|
 |DLL updates|@P-Chang (original contributor), @DoctorDiablo (current maintainer), @enumag (update script)|
