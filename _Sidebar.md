@@ -4,7 +4,7 @@
     * Console exclusive content
     * Censorship, script changes
 * **Voice work**
-    * Resources, technical details
+    * [Resources, technical details](https://github.com/07th-mod/higurashi-dev-guides/wiki/voice-details)
     * Automated voice inserter
     * Manual work details
 * **Graphical work**
@@ -15,7 +15,7 @@
     * UI changes
 * **Custom game features**
     * ADV Mode
-    * Lipsync and voice analysis
+    * Lipsync and Voice Analysis
 * **Technical engine details**
     * Syntax
     * Assembly-CSharp.dll
