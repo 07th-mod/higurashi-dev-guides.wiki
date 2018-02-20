@@ -6,7 +6,7 @@
 	- [Code breakdown:](#code-breakdown)
 - [Patching resources](#patching-resources)
 
-The first step for every patch is to make the voice patch. It all starts from there and branches out into graphics, ADV and lipsync.
+The first step for every patch is to make the voice patch. It all starts from there and branches out into graphics, ADV, and lipsync.
 
 In the example below, we have an excerpt from ``onik_001.txt``, in the voices-only format:
 
@@ -29,7 +29,7 @@ In the example below, we have an excerpt from ``onik_001.txt``, in the voices-on
 * **PlaySE( 4, "s19/01/hr_kei00130", 300, 64 );**
     * PlaySE(``channel``, "``filename``", ``volume``, ``pan``)
         * ``PlaySE`` calls the "play sound effect" function. It's mainly used for sound effects but can also be used for voices.
-        * ``channel`` max value is **8**. It's a good habit to keep it **above __2__**. Voices that plays simultaneous with other voices need to be added one channel above.
+        * ``channel`` max value is **8**. It's a good habit to keep it **above __2__**. Voices that plays simultaneously with other voices need to be added one channel above.
         * ``"filename"`` refers to the path where the voice is located. The extension (usually ``*.ogg``) is hidden by default.
         * ``volume`` refers to the voice volume. Max value unknown, ``300`` should be loud.
         * ``pan`` refers to audio panning. You can move the channel from left to right with this. It's never used, the default value is **64**.
@@ -58,7 +58,7 @@ In newer patches, however, the code is fully processed to be ready for features 
 * **ModPlayVoiceLS(3, 1, "s19/01/hr_kei00130", 256, TRUE);**
     * ModPlayVoiceLS(``channel``, ``character``, "``filename``", ``volume``, ``TRUE/FALSE``);
         * ``ModPlayVoiceLS`` calls the new "Mod Play Voice LipSync" function. It's a newer version independent of ``PlaySE`` that was previously used to play voices.
-        * ``channel`` max value is **8**. It's a good habit to keep it **above 2**. Voices that plays simultaneous with other voices need to be added one channel above.
+        * ``channel`` max value is **8**. It's a good habit to keep it **above 2**. Voices that plays simultaneously with other voices need to be added one channel above.
         * ``character`` is the folder where the sprites for the character will be loaded. In the example, the voice is ``s19/01/hr_kei00130``, so ``01`` is also the character folder for sprites.
         * ``"filename"`` refers to the path where the voice is located. The extension (usually ``*.ogg``) is hidden by default.
         * ``volume`` refers to the voice volume. Max value unknown, ``256`` should be loud.
