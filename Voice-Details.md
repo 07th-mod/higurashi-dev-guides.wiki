@@ -7,7 +7,6 @@
 - [ModPlayVoiceLS](#modplayvoicels)
 	- [Assembly-CSharp.dll code](#assembly-csharpdll-code)
 	- [Code breakdown:](#code-breakdown)
-- [Patching resources](#patching-resources)
 
 The first step for every patch is to make the voice patch. It all starts from there and branches out into graphics, ADV, and lipsync.
 
