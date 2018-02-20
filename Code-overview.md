@@ -21,7 +21,7 @@ Use the index below to navigate around the page:
     - [fc](#fc)
 
 # Installer code
-```
+```batch
 @echo off
 SETLOCAL EnableDelayedExpansion
 for /F "tokens=1,2 delims=#" %%a in ('"prompt #$H#$E# & echo on & for %%b in (1) do     rem"') do (
@@ -108,7 +108,7 @@ del "%~2" > nul 2>&1i
 
 ## Colored text
 
-```
+```batch
 @echo off
 SETLOCAL EnableDelayedExpansion
 for /F "tokens=1,2 delims=#" %%a in ('"prompt #$H#$E# & echo on & for %%b in (1) do     rem"') do (
@@ -118,7 +118,7 @@ for /F "tokens=1,2 delims=#" %%a in ('"prompt #$H#$E# & echo on & for %%b in (1)
 
 ``...``
 
-```
+```batch
 exit
 :colorEcho
 echo off
@@ -139,7 +139,7 @@ The colors are called by using ``call :colorEcho a0 "string"``, where ``a0`` is 
 
 ## nul
 
-```
+```batch
 timeout /t 1 > nul
 rmdir /S /Q .\CG > nul
 echo D | xcopy /E /Y .\Managed ..\Managed > nul
@@ -206,7 +206,7 @@ These are mostly used to clear up space after a successful installation. ``mkdir
 
 **Since most of the basic syntax used was also seen in the previous code, we will skip explaining those.**
 
-```
+```batch
 @echo off
 SETLOCAL EnableDelayedExpansion
 for /F "tokens=1,2 delims=#" %%a in ('"prompt #$H#$E# & echo on & for %%b in (1) do     rem"') do (
@@ -287,7 +287,7 @@ check if local.txt exists >> if it exists >> download remote.txt >> compare both
 ```
 
 ## if exist
-```
+```batch
 if exist local.txt (
     goto :compare
 ) else (
@@ -302,7 +302,7 @@ if exist local.txt (
 This simple code checks if the file ``local.txt`` exists and proceeds to compare it to the file ``remote.txt`` (can be seen in the next command). If the file doesn't exist, it will proceed to download the file ``remote.txt`` and rename it to ``local.txt`` after a successful installation.
 
 ## fc
-```
+```batch
 fc remote.txt local.txt > nul
 if errorlevel 1 goto :newver
 ```
