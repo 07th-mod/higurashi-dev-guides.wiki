@@ -1,16 +1,35 @@
 > Written by @ItaloKnox
 
+- [Patching resources](#patching-resources)
 - [PlaySE](#playse)
+	- [Assembly-CSharp.dll code](#assembly-csharpdll-code)
 	- [Code breakdown:](#code-breakdown)
 - [ModPlayVoiceLS](#modplayvoicels)
+	- [Assembly-CSharp.dll code](#assembly-csharpdll-code)
 	- [Code breakdown:](#code-breakdown)
 - [Patching resources](#patching-resources)
 
 The first step for every patch is to make the voice patch. It all starts from there and branches out into graphics, ADV, and lipsync.
 
-In the example below, we have an excerpt from ``onik_001.txt``, in the voices-only format:
+
+## Patching resources
+
+To make these patches, of course, we need some resources. In the list below you can find the links to every resource available in our project:
+
+* [Higurashi-Spectrum.zip](https://github.com/07th-mod/resources/releases/download/Hanyuu/Higurashi-Spectrum.zip) - Spectrum files used to make lipsync more realistic. Check [Lipsync and Voice Analysis](https://github.com/07th-mod/higurashi-dev-guides/wiki/Lipsync-and-Voice-Analysis) for more information.
+* [HigurashiPS3-Script.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS3-Script.zip) - Full transcript of every voice in the game. Directly taken from the PS3 script, it's a requirement to use this file while doing manual work. See [Manual work details](https://github.com/07th-mod/resources/releases/download/Nipah/Manual-work-details).
+* [HigurashiPS3-Voices01.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS3-Voices01.zip) - Full set of voice files from the PS3 game. 1/4.
+* [HigurashiPS3-Voices02.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS3-Voices02.zip) - Full set of voice files from the PS3 game. 2/4.
+* [HigurashiPS3-Voices03.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS3-Voices03.zip) - Full set of voice files from the PS3 game. 3/4.
+* [HigurashiPS3-Voices04.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS3-Voices04.zip) - Full set of voice files from the PS3 game. 4/4.
+* [HigurashiPS2-Voices01.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS2-Voices01.zip) - Full set of voice files from the PS2 game. 1/2.
+* [HigurashiPS2-Voices02.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS2-Voices02.zip) - Full set of voice files from the PS2 game. 2/2.
+
 
 ## PlaySE
+
+In the example below, we have an excerpt from ``onik_001.txt``, in the voices-only format:
+
 ```
 //「...その前に聞きたい＠　あの漬物を漬けたのはレナか＠　レナのお母さんか？＠
 	PlaySE( 4, "s19/01/hr_kei00130", 300, 64 );
@@ -23,6 +42,19 @@ In the example below, we have an excerpt from ``onik_001.txt``, in the voices-on
 	OutputLine(NULL, "　レナのお母さんか？」",
 		   NULL, " Or was it your mom?\"", Line_WaitForInput);
 	OutputLineAll(NULL, "\n", Line_ContinueAfterTyping);
+```
+
+### Assembly-CSharp.dll code
+```csharp
+ public void PlaySE(string filename, int channel, float volume, float pan)
+ {
+     AudioLayer item = this.channelDictionary[this.GetChannelByTypeChannel(AudioType.SE, channel)];
+     if (item.IsPlaying())
+     {
+         item.StopAudio();
+     }
+     item.PlayAudio(filename, AudioType.SE, volume, false);
+ }
 ```
 
 ### Code breakdown:
@@ -54,6 +86,36 @@ In newer patches, however, the code is fully processed to be ready for features 
 	if (GetGlobalFlag(GADVMode)) { ClearMessage(); } else { OutputLineAll(NULL, "\n", Line_ContinueAfterTyping); }
 ```
 
+### Assembly-CSharp.dll code
+```csharp
+		public void MODPlayVoiceLS(string filename, int channel, float volume, int character)
+		{
+			MODTextController.MODCurrentVoiceLayerDetect = channel;
+			AudioLayer audio = this.channelDictionary[this.GetChannelByTypeChannel(AudioType.Voice, channel)];
+			if (this.currentAudio[AudioType.Voice].ContainsKey(channel))
+			{
+				this.currentAudio[AudioType.Voice].Remove(channel);
+			}
+			this.currentAudio[AudioType.Voice].Add(channel, new AudioInfo(volume, filename));
+			if (audio.IsPlaying())
+			{
+				audio.StopAudio();
+			}
+			audio.PlayAudio(filename, AudioType.Voice, volume, false);
+			if (MODSystem.instance.modSceneController.MODLipSyncBoolCheck(character))
+			{
+				GameSystem.Instance.SceneController.MODLipSyncStart(character, channel, filename);
+			}
+			if (GameSystem.Instance.IsAuto)
+			{
+				audio.OnLoadCallback(delegate
+				{
+					GameSystem.Instance.AddWait(new Wait(audio.GetRemainingPlayTime(), WaitTypes.WaitForVoice, null));
+				});
+			}
+		}
+```
+
 ### Code breakdown:
 * **ModPlayVoiceLS(3, 1, "s19/01/hr_kei00130", 256, TRUE);**
     * ModPlayVoiceLS(``channel``, ``character``, "``filename``", ``volume``, ``TRUE/FALSE``);
@@ -66,15 +128,4 @@ In newer patches, however, the code is fully processed to be ready for features 
 
 It is good to remember that the code snippet above does not only include syntax for the voices and lipsync, it also includes syntax for the ADV Mode. Check out [ADV Mode](https://github.com/07th-mod/higurashi-dev-guides/wiki/ADV-Mode) for more information.
 
-## Patching resources
-
-To make these patches, of course, we need some resources. In the list below you can find the links to every resource available in our project:
-
-* [Higurashi-Spectrum.zip](https://github.com/07th-mod/resources/releases/download/Hanyuu/Higurashi-Spectrum.zip) - Spectrum files used to make lipsync more realistic. Check [Lipsync and Voice Analysis](https://github.com/07th-mod/higurashi-dev-guides/wiki/Lipsync-and-Voice-Analysis) for more information.
-* [HigurashiPS3-Script.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS3-Script.zip) - Full transcript of every voice in the game. Directly taken from the PS3 script, it's a requirement to use this file while doing manual work. See [Manual work details](https://github.com/07th-mod/resources/releases/download/Nipah/Manual-work-details).
-* [HigurashiPS3-Voices01.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS3-Voices01.zip) - Full set of voice files from the PS3 game. 1/4.
-* [HigurashiPS3-Voices02.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS3-Voices02.zip) - Full set of voice files from the PS3 game. 2/4.
-* [HigurashiPS3-Voices03.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS3-Voices03.zip) - Full set of voice files from the PS3 game. 3/4.
-* [HigurashiPS3-Voices04.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS3-Voices04.zip) - Full set of voice files from the PS3 game. 4/4.
-* [HigurashiPS2-Voices01.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS2-Voices01.zip) - Full set of voice files from the PS2 game. 1/2.
-* [HigurashiPS2-Voices02.zip](https://github.com/07th-mod/resources/releases/download/Nipah/HigurashiPS2-Voices02.zip) - Full set of voice files from the PS2 game. 2/2.
+This page continues on [Automated voice inserter](https://github.com/07th-mod/higurashi-dev-guides/wiki/Automated-voice-inserter)
