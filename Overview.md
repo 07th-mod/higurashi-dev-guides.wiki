@@ -53,9 +53,7 @@ The first 2 steps need to be completed first, then this can be done at any time 
 PS3 poems
 ----
 
-Question arcs only? (Ask DoctorDiablo.)
-
-(link)
+TODO (Applies for question arcs only.)
 
 Moving backgrounds
 ----
