@@ -1,4 +1,4 @@
-* **Overview**
+* **[Overview](https://github.com/07th-mod/higurashi-dev-guides/wiki/Overview)**
 * **Translation work**
     * Resources, guidelines
     * Console exclusive content
