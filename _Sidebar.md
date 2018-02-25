@@ -1,3 +1,5 @@
+Written by [@enumag](https://github.com/enumag/).
+
 * **[Overview](https://github.com/07th-mod/higurashi-dev-guides/wiki/Overview)**
 * **Translation work**
     * Resources, guidelines
