@@ -11,7 +11,7 @@ Step 1: Voices
 2. Fix the rest manually (link).
 3. Release a voices-only patch.
 
-Step 2: Graphic patch
+Step 2: Graphics patch
 ----
 
 It is recommended to have at least the automatic voice insertion completed first to avoid conflicts.
