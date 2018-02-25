@@ -1,3 +1,5 @@
+Written by [@enumag](https://github.com/enumag/).
+
 # Main process
 
 This section covers the main process of creating a patch for each new chapter.
