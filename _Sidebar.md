@@ -5,7 +5,7 @@
     * Censorship, script changes
 * **Voice work**
     * [Resources, technical details](https://github.com/07th-mod/higurashi-dev-guides/wiki/voice-details)
-    * Automated voice inserter
+    * [Automated voice inserter](https://github.com/07th-mod/higurashi-dev-guides/wiki/Automated-voice-inserter)
     * Manual work details
 * **Graphical work**
     * Resources, technical details
