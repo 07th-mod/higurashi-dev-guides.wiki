@@ -5,7 +5,7 @@ This section covers the main process of creating a patch for each new chapter.
 Step 1: Voices
 ----
 
-1. Run voice insertion script (link).
+1. [Run voice insertion script.](https://github.com/07th-mod/higurashi-dev-guides/wiki/Automated-voice-inserter)
 2. Fix the rest manually (link).
 3. Release a voices-only patch.
 
