@@ -3,7 +3,7 @@ Written by [@enumag](https://github.com/enumag/).
 How it works
 ----
 
-In the `dev` directory there are voice catalogue files from PS3. The voice inserter first parses these files and creates a map which voice file matches what text. Then it parses the scripts of the MG Higurashi release and tries to match correct voice lines based on the japanese text. The voice line is inserted using the `PlaySE` command (intentionally NOT `PlayVoice` or `ModPlayVoiceLS`). If the script thinks a line should have a voice but can't find it an empty placeholder `PlaySE(4, "", 128, 64);` is inserted.
+In the `dev` directory there are voice catalogue files from PS3 Sui release. The voice inserter first parses these files and creates a map which voice file matches what text. Then it parses the scripts of the MG Higurashi release and tries to match correct voice lines based on the japanese text. The voice line is inserted using the `PlaySE` command (intentionally NOT `PlayVoice` or `ModPlayVoiceLS`). If the script thinks a line should have a voice but can't find it an empty placeholder `PlaySE(4, "", 128, 64);` is inserted.
 
 Known issues:
 - Since PS3 text and MG text differs a manual review and fixing is necessary after running this script.
