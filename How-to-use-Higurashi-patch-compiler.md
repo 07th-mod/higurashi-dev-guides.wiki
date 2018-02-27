@@ -36,7 +36,7 @@ Copy the `config/local.example.yml` to `config/local.yml` and adjust the databas
 Commands
 ----
 
-You can run the commands using `php console.php <command> [<parameters>]`. For full list of commands run `php console.php list`. Any command not listed on this page is either new, internal (used by other commands) or obsolete. Avoid using them.
+You can run the commands using `php console.php <command> [<parameters>]`. For full list of commands run `php console.php list`. Any command not listed on this page is either new, internal (used by other commands) or obsolete. Avoid using them unless you really know what you're doing.
 
 Most of the commands will put the updated scripts into `temp/<directory>` where directory should match the command you're running.
 
