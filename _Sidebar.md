@@ -1,4 +1,5 @@
 * **[Overview](https://github.com/07th-mod/higurashi-dev-guides/wiki/Overview)**
+* **[Higurashi patch compiler](https://github.com/07th-mod/higurashi-dev-guides/wiki/How-to-use-higurashi-patch-compiler)**
 * **Translation work**
     * Resources, guidelines
     * Console exclusive content
