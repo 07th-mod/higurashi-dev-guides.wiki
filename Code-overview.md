@@ -13,20 +13,24 @@ Use the index below to navigate around the page:
     - [aria2c](#aria2c)
     - [7za](#7za)
     - [powershell](#powershell)
+    - [set](#set)
     - [xcopy](#xcopy)
     - [rmdir, mkdir and del](#rmdir-mkdir-and-del)
 - [Updater code](#updater-code)
-    - [Flowchart](#flowchart)
+- [Flowchart](#flowchart)
     - [if exist](#if-exist)
     - [fc](#fc)
 
 # Installer code
+
 ```batch
 @echo off
 SETLOCAL EnableDelayedExpansion
 for /F "tokens=1,2 delims=#" %%a in ('"prompt #$H#$E# & echo on & for %%b in (1) do     rem"') do (
   set "DEL=%%a"
 )
+
+set version=v4.0.1
 
 call :colorEcho a0 "Downloading graphics patch... (1 of 3)"
 echo.
@@ -44,8 +48,7 @@ timeout /t 1 > nul
 call :colorEcho a0 "Downloading patch... (3 of 3)"
 echo.
 timeout /t 1 > nul
-powershell -command "(convertfrom-json (invoke-webrequest https://api.github.com/repos/07th-mod/onikakushi/releases/latest).content).assets.browser_download_url | set-content local.txt"
-.\aria2c.exe --file-allocation=none --continue=true -x 8 -i local.txt
+.\aria2c.exe --file-allocation=none --continue=true -x 8 https://github.com/07th-mod/onikakushi/releases/download/%version%/Onikakushi.Voice.and.Graphics.Patch.%version%.zip
 .\aria2c.exe --file-allocation=none --continue=true -x 8 https://github.com/07th-mod/resources/releases/download/Nipah/Higurashi-Textboxes.zip
 .\aria2c.exe https://github.com/07th-mod/resources/raw/master/onikakushi/updater.bat
 timeout /t 1 > nul
@@ -53,7 +56,7 @@ timeout /t 1 > nul
 call :colorEcho a0 "Checking for incomplete downloads..."
 echo.
 timeout /t 1 > nul
-.\aria2c.exe --file-allocation=none --continue=true -x 8 -i local.txt
+.\aria2c.exe --file-allocation=none --continue=true -x 8 https://github.com/07th-mod/onikakushi/releases/download/%version%/Onikakushi.Voice.and.Graphics.Patch.%version%.zip
 .\aria2c.exe --file-allocation=none --continue=true -x 8 https://github.com/07th-mod/resources/releases/download/Nipah/Higurashi-Textboxes.zip
 .\aria2c.exe --file-allocation=none --continue=true -x 8 https://github.com/07th-mod/resources/releases/download/Nipah/Onikakushi-Voices.zip
 .\aria2c.exe --file-allocation=none --continue=true -x 8 https://github.com/07th-mod/resources/releases/download/Nipah/Onikakushi-CG.zip
@@ -169,6 +172,8 @@ The reason we use 7-zip is that of ``lzma``. It's free, open-source and offers a
 
 ## powershell
 
+> **This method is broken since March 2018.** We reverted to [set](#set). Last commit where this command was used: [08b15f45b1](https://github.com/07th-mod/resources/blob/08b15f45b1ca2b1bcd77454dc9ec319006f33b52/onikakushi/install.bat).
+
 ``powershell -command "(convertfrom-json (invoke-webrequest https://api.github.com/repos/07th-mod/onikakushi/releases/latest).content).assets.browser_download_url | set-content local.txt"``
 * ``powershell -command ""`` calls Windows Powershell through the command line window and runs a command.
 * ``(convertfrom-json (invoke-webrequest https://api.github.com/repos/07th-mod/onikakushi/releases/latest).content).assets.browser_download_url`` - a bit tricky: ``invoke-webrequest`` calls the link from the API to get the latest release; ``convertfrom-json`` converts the information to a readable state, looking especially for ``assets.browser_download_url``.
@@ -178,6 +183,22 @@ The reason we use 7-zip is that of ``lzma``. It's free, open-source and offers a
 This command was introduced later in development. This command basically uses the Github API to get the latest release for the installed chapter. Previously, we used to add the link manually. This command eliminates the need of doing this work every time a new patch is released.
 
 This command has been pretty reliable but there are cases where it will miss. It is hard to reproduce and is probably related to security settings in the end user computer. Fortunately, it seems to have a 99% uptime despite commonly showing some information that might look like an error. It can be changed by ``grep`` with ``curl`` on Linux.
+
+## set
+
+``set version=v4.0.1``
+* ``set`` creates a variable
+* ``version`` is the variable name
+* ``v4.0.1`` is the value stored in this variable
+ 
+
+Since March 2018, we had to rollback to use variables to download the patch. Unfortunately, there seems to be an issue with Github and ``Invoke-WebRequest`` that results in a broken SSL/TLS communication. Using a variable allows us to just change a little bit of text for every update released, instead of manually fishing for every instance where the patch version is called. The downside of this method compared to powershell is that we have to manually update the installer code every time a new version is released. Powershell, though, didn't require any extra work since it would always get the latest version from the API.
+
+The variable is called by using ``%version%``. Like in this example: 
+
+```
+.\aria2c.exe --file-allocation=none --continue=true -x 8 https://github.com/07th-mod/onikakushi/releases/download/%version%/Onikakushi.Voice.and.Graphics.Patch.%version%.zip
+```
 
 ## xcopy
 
@@ -203,6 +224,8 @@ These are mostly used to clear up space after a successful installation. ``mkdir
 ***
 
 # Updater code
+
+> **The updater is currently broken. See [powershell](#powershell) and [set](#set).**
 
 **Since most of the basic syntax used was also seen in the previous code, we will skip explaining those.**
 
