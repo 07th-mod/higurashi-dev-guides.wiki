@@ -18,7 +18,7 @@
     * ADV Mode
     * Lipsync and Voice Analysis
 * **Technical engine details**
-    * Syntax
+    * [Syntax](https://github.com/07th-mod/higurashi-dev-guides/wiki/syntax)
     * Assembly-CSharp.dll
     * Modded engine flags
 * **Patch installer**
