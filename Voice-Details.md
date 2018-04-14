@@ -134,4 +134,34 @@ In newer patches, however, the code is fully processed to be ready for features 
 
 It is good to remember that the code snippet above does not only include syntax for the voices and lipsync, it also includes syntax for the ADV Mode. Check out [ADV Mode](https://github.com/07th-mod/higurashi-dev-guides/wiki/ADV-Mode) for more information.
 
+# ModDrawCharacterWithFiltering
+
+## Assembly-CSharp.dll code
+```csharp
+	<pending>
+```
+
+## Script usage
+
+
+
+```
+ModDrawCharacterWithFiltering(3, 10, "sprite/normal/iri1_def2_", "1", "right", 1, 160, 0, FALSE, 0, 0, 0, 0, 0, 20, 300, TRUE );
+```
+
+### Code breakdown:
+* **ModDrawCharacterWithFiltering(3, 10, "sprite/normal/iri1_def2_", "1", "right", 1, 160, 0, FALSE, 0, 0, 0, 0, 0, 20, 300, TRUE );
+**
+    * ModDrawCharacterWithFiltering(``sprite layer``, ``voice folder``, "``sprite image``", ``static sprite``, ``fade-in mask``, ``?``, ``horizontal``, ``?``, ``?``, ``?``, ``?``, ``?``, ``?``, ``?``, ``level``, ``fade-in``, ``parallel``);
+        * ``ModDrawCharacterWithFiltering`` calls a function for drawing a character with a fade-in.
+        * ``sprite layer`` Numerical.
+        * ``voice folder`` is the folder where the voices for the character will be loaded.
+        * ``sprite image`` refers to the path of the sprite image to use minus the last character(e.g. "sprite/normal/iri1def2")
+        * ``static sprite`` which sprite to use if lipsync is disabled.
+        * ``fade-in mask`` the mask that controls the fade-in animation.
+        * ``horizontal`` horizontal coordinates to draw the character at.
+        * ``level`` the level that characters are drawn at (if they overlap, the one with a lower level is drawn on top of the other).
+        * ``fade-in`` the speed in milliseconds the sprite fades in.
+        * ``parallel`` determines if the system should continue before the sprite finishes drawing (setting it to TRUE allows you to have multiple sprites fading in at once).
+
 This page continues on [Automated voice inserter](https://github.com/07th-mod/higurashi-dev-guides/wiki/Automated-voice-inserter).
