@@ -37,3 +37,9 @@ Inverts the colors onscreen.  Need to call FadeFilm() afterwards to remove this.
 Removes the effect of a previous DrawFilm() or Negative() call.
 * 1000 is the time in milliseconds to remove the film
 * TRUE indicates if the process can continue while the film is fading out.
+
+**ShakeScreen( 1, 15, 15, 2, 0, );**
+
+Shakes the image on screen
+* 15, 15 controls how far the image should shake (in pixels?) I think the first one is in the x direction and second is in y
+* 2 indicates how many times the screen should shake
