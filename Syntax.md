@@ -1,5 +1,7 @@
 This section includes examples of functions used in the script and their usage.
 
+Note: [this page](https://github.com/07th-mod/higurashi-patch-compiler/wiki/Command-headers-for-game-scripts) might also be useful.
+
 ### Code breakdown:
 **ModDrawCharacterWithFiltering(3, 10, "sprite/normal/iri1_def2_", "1", "right", 1, 160, 0, FALSE, 0, 0, 0, 0, 0, 20, 300, TRUE );**
 
