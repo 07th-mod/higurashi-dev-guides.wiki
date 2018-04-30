@@ -40,6 +40,26 @@ You can run the commands using `php console.php <command> [<parameters>]`. For f
 
 Most of the commands will put the updated scripts into `temp/<directory>` where directory should match the command you're running.
 
+## `higurashi:console-arc-upgrade <arc>`
+
+Fully upgrades a newly translated console arc with ADV mode, DLL updates and LipSync. This command internally uses `higurashi:adv`, `higurashi:dll-update` and `higurashi:lip-sync`.
+
+`<arc>` = name of the arc you want to upgrade, for example `higurashi:console-arc-upgrade someutsushi`. Shortcuts are supported so `higu:console some` or even `h:con so` are equivalent.
+
+The output files will be available in `temp/console` directory.
+
+You'll also want to grab the sh file from `temp/lipsync` to generate the graphics patch.
+
+Note that `higurashi:lip-sync` was designed to also change the paths to images. This will no longer be needed with the next chapter (Taraimawashi) which means this command will likely need some changes to work correctly.
+
+## `higurashi:voice-pack`
+
+Simple script to generate `voice` + `spectrum` directories for a chapter. FOr now it's mainly useful for the console arcs since they don't use PS2 voices.
+
+Unlike `higurashi:voices` it doesn't make any changes to the scripts. This means that the scripts have to use the correct convention for voice paths for this script to be used. Therefore this command is the one to use long-term while `higurashi:voices` is getting obsolete.
+
+Note: PS2 files are not yet supported. This will have to be implemented later. The problem is that in same cases it might not be possible to copy PS2 voices automatically since they have wrong directory structure and duplicate filenames.
+
 ## `higurashi:adv`
 
 TODO: Link to ADV mode update guide
