@@ -54,7 +54,9 @@ Note that `higurashi:lip-sync` was designed to also change the paths to images. 
 
 ## `higurashi:voice-pack`
 
-Simple script to generate `voice` + `spectrum` directories for a chapter. FOr now it's mainly useful for the console arcs since they don't use PS2 voices.
+Simple script to generate an sh script to prepare `voice` + `spectrum` directories for a chapter. For now it's mainly useful for the console arcs since they don't use PS2 voices.
+
+The output files will be available in `temp/voicepack` directory.
 
 Unlike `higurashi:voices` it doesn't make any changes to the scripts. This means that the scripts have to use the correct convention for voice paths for this script to be used. Therefore this command is the one to use long-term while `higurashi:voices` is getting obsolete.
 
