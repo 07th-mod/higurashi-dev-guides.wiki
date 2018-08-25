@@ -15,6 +15,7 @@
     * MangaGamer sprites edits
     * Background/image panning
     * UI changes
+    * [UI editing scripts](https://github.com/07th-mod/higurashi-dev-guides/wiki/UI-editing-scripts)
 * **Custom game features**
     * [ADV Mode & LipSync](https://github.com/07th-mod/higurashi-dev-guides/wiki/ADV-Mode-&-LipSync)
 * **Technical engine details**
