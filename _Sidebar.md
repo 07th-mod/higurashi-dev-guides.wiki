@@ -16,8 +16,7 @@
     * Background/image panning
     * UI changes
 * **Custom game features**
-    * ADV Mode
-    * Lipsync and Voice Analysis
+    * [ADV Mode & LipSync](https://github.com/07th-mod/higurashi-dev-guides/wiki/ADV-Mode-&-LipSync)
 * **Technical engine details**
     * [Syntax](https://github.com/07th-mod/higurashi-dev-guides/wiki/syntax)
     * Assembly-CSharp.dll
