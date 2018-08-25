@@ -44,3 +44,11 @@ The edit directory will be read as follows:
 * Any file that does have an underscore in its name but doesn't match a file in the asset bundle will still be ignored but may cause the program to run slower (due to searching the whole bundle for a matching file)
 
 Run the program with `python EMIPGenerator.py sharedassets0.assets inputFolder output.emip`.  Then, launch UABE and select `File → Load Package File` and select your emip file.  If you get the error `Unable to read the bundle file! (Invalid file or unknown version?)`, this means that you accidentally selected `File → Open` instead of `File → Load Package File`.  Check the box next to the asset file on the following screen and if it doesn't show the full path to the file (starting with `C:` or whatever drive letter it's in), click the button near the bottom to select a base folder that will get the correct path.  Then click `OK`, which will load the main bundle editing interface with all the edits already in.  From here you can immediately select `File → Save` and save the output asset bundle.
+
+### UABE Screenshots
+Select `File → Load Package File` and select your `.emip` file
+![Load Package File](images/LoadPackageFile.png)
+Check the box and add a base folder if needed, then press OK
+![Select a base folder](images/LoadPackageStep2.png)
+Save the new bundle
+![Save the new bundle](images/SaveOutputBundle.png)
