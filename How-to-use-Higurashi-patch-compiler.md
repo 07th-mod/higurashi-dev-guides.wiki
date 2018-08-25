@@ -40,17 +40,19 @@ You can run the commands using `php console.php <command> [<parameters>]`. For f
 
 Most of the commands will put the updated scripts into `temp/<directory>` where directory should match the command you're running.
 
-## `higurashi:console-arc-upgrade <arc>`
+## `higurashi:full-arc-upgrade <arc>`
 
-Fully upgrades a newly translated console arc with ADV mode, DLL updates and LipSync. This command internally uses `higurashi:adv`, `higurashi:dll-update` and `higurashi:lip-sync`.
+Fully upgrades a newly released MG arc or a newly translated console arc with ADV mode, DLL updates and LipSync.
 
-`<arc>` = name of the arc you want to upgrade, for example `higurashi:console-arc-upgrade someutsushi`. Shortcuts are supported so `higu:console some` or even `h:con so` are equivalent.
+`<arc>` = name of the arc you want to upgrade, for example `higurashi:full-arc-upgrade someutsushi`. Shortcuts are supported so `higu:full some` is equivalent.
 
-The output files will be available in `temp/console` directory.
+This command internally uses `higurashi:adv`, `higurashi:dll-update`, `higurashi:lip-sync`, `higurashi:voice-pack`, `higurashi:sprite-pack` and other commands. It's basically the all-in-one upgrade.
 
-You'll also want to grab the sh file from `temp/lipsync` to generate the graphics patch.
+The output files will be available in `temp/full-upgrade` directory.
 
-Note that `higurashi:lip-sync` was designed to also change the paths to images. This will no longer be needed with the next chapter (Taraimawashi) which means this command will likely need some changes to work correctly.
+Note: for regular MG arc, the PS3 voices and graphics patch should be done before using this.
+
+Aside from the updated scripts there will be some sh files to generate sprite packs (including lipsync sprites) and voice packs (including spectrum files). To use these shell scripts you will need to prepare a directory structure with the PS3 sprites and voices. See this issue for details: https://github.com/07th-mod/onikakushi/issues/103 (Note: download links in that issue are outdated and won't work anymore. The devs have access to the backups.)
 
 ## `higurashi:voice-pack`
 
