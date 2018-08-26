@@ -4,8 +4,18 @@ These [scripts](https://github.com/07th-mod/ui-editing-scripts) can be used to e
 
 Note: All scripts require Python 3, you may need to replace calls to `pip` and `python` with `pip3` and `python3` if that's what they are on your computer.
 
+# Installation
+
+Before using these scripts, run the following command to install the dependencies. If you run into an issue with `decrunch` then read bellow.
+
+```
+pip install numpy Pillow unitypack
+```
+
+UnityPack has dependency on something called `decrunch` which requires Visual C++ Build Tools 14.0 (on Windows) but can still fail to install even if you have them. We're not using the part that needs `decrunch` (it's only used to decompress certain formats of image assets) anyway so if you run into these issues, simply download [this fork](https://github.com/tellowkrinkle/unitypack) of unitypack where the dependency is removed and install if with `python setup.py install` from within its folder.
+
 # UnityTextModifier
-This script will allow you to edit text files embedded in the asset files of games.  This includes most UI elements.  It requires the package `UnityPack`, which can be installed using the command `pip install unitypack`.  If you have issues with its dependency `decrunch` failing to install, you can use [this fork](https://github.com/tellowkrinkle/unitypack) which I have removed the dependency from (it's only used to decompress certain formats of image assets) by downloading it and running `python setup.py install` from within its folder.
+This script will allow you to edit text files embedded in the asset files of games. This includes most UI elements.
 
 UnityTextModifier.py requires three arguments, the `.assets` file that contains the text you want to edit, a JSON file listing the edits you want to make, and an output directory where the edits will be outputted.  The JSON file should be formatted as an array of objects with the fields `CurrentEnglish`, `CurrentJapanese`, `NewEnglish`, and `NewJapanese`.  There's also an optional `Discriminator` field, which shouldn't be used unless the script finds multiple copies of your string in the file, in which case it should tell you what values can be put there.  Here's an example JSON file:
 ```json
@@ -32,7 +42,7 @@ Run the program with `python UnityTextModifier.py sharedassets0.assets changes.j
 The program will then output one ###.dat file per change into the specified output folder, where the ### is the object ID of the file that it should replace in the assets bundle.  These can be used directly with `EMIPGenerator.py` or manually added in using UABE.
 
 # EMIPGenerator
-This script will allow you to collect large numbers of asset bundle modifications into one large file that can be applied in one step using UABE.  It requires `UnityPack` and `Pillow`, which can be installed using `pip install unitypack Pillow`.  You can deal with decrunch issues in the same way as specified above.
+This script will allow you to collect large numbers of asset bundle modifications into one large file that can be applied in one step using UABE.
 
 EMIPGenerator requires three arguments, the `.assets` file that you want to edit, a directory of edits to make, and the name of the output file (should have the extension `.emip` or UABE won't let you load it).
 
