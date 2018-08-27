@@ -25,3 +25,5 @@
 * **Patch installer**
     * [Technical details](https://github.com/07th-mod/higurashi-dev-guides/wiki/technical-details)
     * [Code overview](https://github.com/07th-mod/higurashi-dev-guides/wiki/code-overview)
+* **Git and Github**
+    * [Git Line Endings](https://github.com/07th-mod/higurashi-dev-guides/wiki/Misc-Git-Notes)
