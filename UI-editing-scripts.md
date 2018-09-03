@@ -62,3 +62,10 @@ Check the box and add a base folder if needed, then press OK
 ![Select a base folder](images/LoadPackageStep2.png)
 Save the new bundle
 ![Save the new bundle](images/SaveOutputBundle.png)
+
+# TMPAssetConverter
+This script converts assets outputted by the current version of TextMesh Pro into ones that can be read by the version used by the games.  Note that if TextMesh Pro updates it may stop working.  
+
+To use this, you will first need to generate a text atlas using TextMesh Pro.  Newer versions of Unity will output assets in a different format, so you will need an older one.  `5.5.5` is known to work, while `2018.2` is known to not work.  Due the python library having issues reading the assets outputted by TextMesh Pro, you will need to then use UABE to extract the Atlas (Texture2D) and MonoBehaviour files from the asset, using the `Export Raw` button.  If your version of Unity was too new, you'll find out here as UABE will fail to open the asset file.  You'll also need the MonoBehaviour file that you're trying to replace extracted from the game's asset bundle.
+
+Then, run `python TMPAssetConverter.py newAtlas.dat newMonoBehaviour.dat oldMonoBehaviour.dat outputFolder` and the converter will create two files in the output folder with the same name as the two input files.  These can be substituted back into the asset bundle.
