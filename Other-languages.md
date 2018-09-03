@@ -13,7 +13,7 @@ For editing the UI images you will need our [PSDs](http://07th-mod.com/archive/U
 
 Then you will need to use our [python scripts](https://github.com/07th-mod/ui-editing-scripts) + [UABE](https://7daystodie.com/forums/showthread.php?22675-Unity-Assets-Bundle-Extractor) to change the texts that don't appear in the images and to import everything back into the asset file. This [documentation](https://github.com/07th-mod/higurashi-dev-guides/wiki/UI-editing-scripts) should guide you through the process.
 
-If anything is unclear, create an issue on this repo or ask us on Discord.
+If anything is unclear or doesn't work as expected, ask us on Discord. If you have problem with one of our Python script then provide all the files you're using as input for that script.
 
 
 Tips labels
