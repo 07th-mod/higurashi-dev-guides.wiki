@@ -5,6 +5,7 @@
     * Resources, guidelines
     * Console exclusive content
     * Censorship, script changes
+    * [Other languages](https://github.com/07th-mod/higurashi-dev-guides/wiki/Other-languages)
 * **Voice work**
     * [Resources, technical details](https://github.com/07th-mod/higurashi-dev-guides/wiki/voice-details)
     * [Automated voice inserter](https://github.com/07th-mod/higurashi-dev-guides/wiki/Automated-voice-inserter)
