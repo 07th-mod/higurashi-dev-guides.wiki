@@ -1,8 +1,10 @@
 Written by [@tellowkrinkle](https://github.com/tellowkrinkle/).
 
-These [scripts](https://github.com/07th-mod/ui-editing-scripts) can be used to easily update the `sharedassets0.assets` file in Higurashi games. This can save a lot of clicking in UABE and string edits were not even possible without these scripts.
+These [scripts](https://github.com/07th-mod/ui-editing-scripts/scripts) can be used to easily update the `sharedassets0.assets` file in Higurashi games. This can save a lot of clicking in UABE and string edits were not even possible without these scripts.
 
 Note: All scripts require Python 3, you may need to replace calls to `pip` and `python` with `pip3` and `python3` if that's what they are on your computer.
+
+There is also another [tool](https://github.com/07th-mod/ui-editing-scripts/blob/master/README.md) written in Rust which can simplify the process even more and you might not even need to read all the details below.
 
 # Installation
 
