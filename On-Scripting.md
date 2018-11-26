@@ -1,11 +1,11 @@
-#Introduction
+# Introduction
 
-#Understanding The Script
+# Understanding The Script
 
-#Sequencing Properly
+# Sequencing Properly
 
-#What To Watch Out For
+# What To Watch Out For
 
-#Commonly Used Tools
+# Commonly Used Tools
 
-#Chapter Engines Differences
+# Chapter Engines Differences
