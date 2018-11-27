@@ -19,9 +19,13 @@ Here is a scene from Onikakushi to better understand:
 		   NULL, "Today was the day Rena and Mion were going to show me around Hinamizawa.", Line_Normal);
 	ClearMessage();`
 This here is going to be the most common lines you'll see in the script, I call that a 'text bulk' because it always come as one part.
+
 The first line is the 'header' and will fill the nametag in ADV mode, here it's empty because it's not a spoken line and thus requires an empty name. The last parameter means that it will instantly continue to the next method after being written.
+
 Next is the actual line of text that will be written in the textbox(with the 2 languages), followed at the end by the parameter that determines what happens while writing it. Here it will wait for an input after it has finished writing, then will erase all text from the textbox.
+
 And finally, the last small method line is for the backlog, it will clear everything that's been written since the last cleaning(and the current written text if any), and add it to the log so that you are able to read back if you went too fast or else.
+
 This is the most basic version of 'text bulks' but you'll get to see many variations.
 
 `	DisableWindow();
@@ -51,11 +55,13 @@ Ending with a spoken sentence, this time, the 'header' line will write the name(
 And for the last bit, it will act the same if you are in ADV mode, but in NVL mode, it won't clean the text and only skip a line, creating a wall of text because there is more space than the little textbox of ADV mode.
 
 Now that I explained most of it, this is what it looks like in action:
+https://www.youtube.com/watch?v=gDOm4B5PYoY
 
+As you will perhaps have noticed, there was already a bgm playing and a scene drawn. And that is because you need to always remember there is a continuity in the scripts that means you need to always remember or be aware of it.
 # Sequencing Properly
 
 # What To Watch Out For
 
 # Commonly Used Tools
-Do note that the second parameter will serve for lipsync to determine which character it is to animate it when playing their voice files.
+
 # Chapter Engines Differences
