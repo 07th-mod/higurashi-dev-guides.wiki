@@ -15,8 +15,10 @@ I recommend reading through the script while playing the corresponding scene on 
 
 Here is a scene from Onikakushi to better understand:
 `	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
+
 	OutputLine(NULL, "　今日はレナと魅音に雛見沢をいろいろと案内してもらう日だ。",
 		   NULL, "Today was the day Rena and Mion were going to show me around Hinamizawa.", Line_Normal);
+
 	ClearMessage();`
 This here is going to be the most common lines you'll see in the script, I call that a 'text bulk' because it always come as one part.
 
@@ -29,9 +31,13 @@ And finally, the last small method line is for the backlog, it will clear everyt
 This is the most basic version of 'text bulks' but you'll get to see many variations.
 
 `	DisableWindow();
+
 	PlayBGM( 1, "msys01", 128, 0 );
+
 	ModDrawCharacter(1, 3, "sprite/normal/me2_def_a1_", "0", -160, 0, 0, FALSE, 0, 0, 0, 0, 0, 0, 0, 0, 0, FALSE );
+
 	ModDrawCharacter(3, 2, "sprite/normal/re2a_def_a1_", "0", 160, 0, 0, FALSE, 0, 0, 0, 0, 0, 0, 0, 20, 0, FALSE );
+
 	DrawSceneWithMask("background/ie1", "left", 0, 0, 1300 );`
 Now, the script is going to do a transition scene. First off, as for most of the effects outside of sounds and musics, to avoid dividing the attention, you will want to remove the now 'useless' textbox with DisableWindow();(which is being drawn back whenever you write text, so it's only temporary).
 
@@ -42,19 +48,25 @@ Normally, you'd think the sprites to be drawn first, but because of the last par
 There is a number of other parameters but I'll extend on those later on.
 
 `	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
+
 	OutputLine(NULL, "　待ち合わせ場所ではすでにレナと魅音が待っていた。",
 		   NULL, "Rena and Mion were already waiting at the meeting place.", Line_Normal);
 	ClearMessage();
+
 	DisableWindow();
+
 	ModDrawCharacter(1, 3, "sprite/normal/me2_tokui_a1_", "1", -160, 0, 0, FALSE, 0, 0, 0, 0, 0, 0, 0, 0, 200, TRUE );`
 Another simple line followed by a facial expression change, done by drawing the character sprite on top of itself; by keeping most of the parameters the same, it will looks as if only the face changes. 
 
 Note that this time, the priority is kept so that the character is fully drawn before continuing.
 
 `	if (GetGlobalFlag(GADVMode)) { OutputLine("<color=#5ec69a>魅音</color>", NULL, "<color=#5ec69a>Mion</color>", NULL, Line_ContinueAfterTyping); }
+
 	ModPlayVoiceLS(3, 3, "ps3/s19/03/990300077", 256, TRUE);
+
 	OutputLine(NULL, "「圭ちゃん、遅いぞー！」",
 		   NULL, "\"Kei-chan, you're late!\"", GetGlobalFlag(GLinemodeSp));
+
 	if (GetGlobalFlag(GADVMode)) { ClearMessage(); } else { OutputLineAll(NULL, "\n", Line_ContinueAfterTyping); }`
 Ending with a spoken sentence, this time, the 'header' line will write the name(with a color tag proper to Mion), then start playing the voice file before writing the sentence. 
 
