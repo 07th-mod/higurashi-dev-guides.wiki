@@ -34,8 +34,11 @@ This is the most basic version of 'text bulks' but you'll get to see many variat
 	ModDrawCharacter(3, 2, "sprite/normal/re2a_def_a1_", "0", 160, 0, 0, FALSE, 0, 0, 0, 0, 0, 0, 0, 20, 0, FALSE );
 	DrawSceneWithMask("background/ie1", "left", 0, 0, 1300 );`
 Now, the script is going to do a transition scene. First off, as for most of the effects outside of sounds and musics, to avoid dividing the attention, you will want to remove the now 'useless' textbox with DisableWindow();(which is being drawn back whenever you write text, so it's only temporary).
+
 Then, a music will start being played, and you'll see some magic at work while the new background is drawn from left to right with both character sprites. 
+
 Normally, you'd think the sprites to be drawn first, but because of the last parameter being put to FALSE, the sprites 'pass priority' and have the last method keeping priority having everything happen at the same time, and that's how the character sprites are not being erased by the DrawScene happening afterwards.
+
 There is a number of other parameters but I'll extend on those later on.
 
 `	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
@@ -44,17 +47,23 @@ There is a number of other parameters but I'll extend on those later on.
 	ClearMessage();
 	DisableWindow();
 	ModDrawCharacter(1, 3, "sprite/normal/me2_tokui_a1_", "1", -160, 0, 0, FALSE, 0, 0, 0, 0, 0, 0, 0, 0, 200, TRUE );`
-Another simple line followed by a facial expression change, done by drawing the character sprite on top of itself; by keeping most of the parameters the same, it will looks as if only the face changes. Note that this time, the priority is kept so that the character is fully drawn before continuing.
+Another simple line followed by a facial expression change, done by drawing the character sprite on top of itself; by keeping most of the parameters the same, it will looks as if only the face changes. 
+
+Note that this time, the priority is kept so that the character is fully drawn before continuing.
 
 `	if (GetGlobalFlag(GADVMode)) { OutputLine("<color=#5ec69a>魅音</color>", NULL, "<color=#5ec69a>Mion</color>", NULL, Line_ContinueAfterTyping); }
 	ModPlayVoiceLS(3, 3, "ps3/s19/03/990300077", 256, TRUE);
 	OutputLine(NULL, "「圭ちゃん、遅いぞー！」",
 		   NULL, "\"Kei-chan, you're late!\"", GetGlobalFlag(GLinemodeSp));
 	if (GetGlobalFlag(GADVMode)) { ClearMessage(); } else { OutputLineAll(NULL, "\n", Line_ContinueAfterTyping); }`
-Ending with a spoken sentence, this time, the 'header' line will write the name(with a color tag proper to Mion), then start playing the voice file before writing the sentence. That way, you will have the text and voice playing at the same time(because ModPlayVoiceLS doesn't hold priority).
+Ending with a spoken sentence, this time, the 'header' line will write the name(with a color tag proper to Mion), then start playing the voice file before writing the sentence. 
+
+That way, you will have the text and voice playing at the same time(because ModPlayVoiceLS doesn't hold priority).
+
 And for the last bit, it will act the same if you are in ADV mode, but in NVL mode, it won't clean the text and only skip a line, creating a wall of text because there is more space than the little textbox of ADV mode.
 
 Now that I explained most of it, this is what it looks like in action:
+
 https://www.youtube.com/watch?v=gDOm4B5PYoY
 
 As you will perhaps have noticed, there was already a bgm playing and a scene drawn. And that is because you need to always remember there is a continuity in the scripts that means you need to always remember or be aware of it.
