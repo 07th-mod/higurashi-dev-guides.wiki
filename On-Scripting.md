@@ -11,7 +11,7 @@ A lot of it relies on learning what each part does, by reading documentation, bu
 
 Experiencing the effects is an important part to then foresee what the line you're removing or adding will change in the outcome. Especially because there might be some engine-specific changes that might need an adjustment in the scripts from one chapter to the other.
 
-I recommend reading through the script while playing the corresponding scene on the game at the same time, and maybe even try to guess how it goes then see how it actually takes place and maybe understand the little things you had missed.
+I recommend reading through the script while playing the corresponding scene on the game at the same time, and maybe even try to guess how it should pay out then see how it actually takes place to understand the little things you had missed.
 
 Here is a scene from Onikakushi to better understand:
 
