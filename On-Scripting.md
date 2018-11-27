@@ -14,7 +14,9 @@ Experiencing the effects is an important part to then foresee what the line you'
 I recommend reading through the script while playing the corresponding scene on the game at the same time, and maybe even try to guess how it goes then see how it actually takes place and maybe understand the little things you had missed.
 
 Here is a scene from Onikakushi to better understand:
-`	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
+`
+
+	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
 
 	OutputLine(NULL, "　今日はレナと魅音に雛見沢をいろいろと案内してもらう日だ。",
 		   NULL, "Today was the day Rena and Mion were going to show me around Hinamizawa.", Line_Normal);
@@ -30,7 +32,9 @@ And finally, the last small method line is for the backlog, it will clear everyt
 
 This is the most basic version of 'text bulks' but you'll get to see many variations.
 
-`	DisableWindow();
+`
+
+	DisableWindow();
 
 	PlayBGM( 1, "msys01", 128, 0 );
 
@@ -46,7 +50,9 @@ Then, a music will start being played, and you'll see some magic at work while t
 Normally, you'd think the sprites to be drawn first, but because of the last parameter being put to FALSE, the sprites 'pass priority' and have the last method keeping priority having everything happen at the same time, and that's how the character sprites are not being erased by the DrawScene happening afterwards.
 
 There is a number of other parameters but I'll extend on those later on.
-`	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
+`
+
+	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
 
 	OutputLine(NULL, "　待ち合わせ場所ではすでにレナと魅音が待っていた。",
 		   NULL, "Rena and Mion were already waiting at the meeting place.", Line_Normal);
@@ -59,7 +65,9 @@ There is a number of other parameters but I'll extend on those later on.
 Another simple line followed by a facial expression change, done by drawing the character sprite on top of itself; by keeping most of the parameters the same, it will looks as if only the face changes. 
 
 Note that this time, the priority is kept so that the character is fully drawn before continuing.
-`	if (GetGlobalFlag(GADVMode)) { OutputLine("<color=#5ec69a>魅音</color>", NULL, "<color=#5ec69a>Mion</color>", NULL, Line_ContinueAfterTyping); }
+`
+
+	if (GetGlobalFlag(GADVMode)) { OutputLine("<color=#5ec69a>魅音</color>", NULL, "<color=#5ec69a>Mion</color>", NULL, Line_ContinueAfterTyping); }
 
 	ModPlayVoiceLS(3, 3, "ps3/s19/03/990300077", 256, TRUE);
 
