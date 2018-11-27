@@ -15,6 +15,7 @@ I recommend reading through the script while playing the corresponding scene on 
 
 Here is a scene from Onikakushi to better understand:
 `
+
 	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
 
 	OutputLine(NULL, "　今日はレナと魅音に雛見沢をいろいろと案内してもらう日だ。",
@@ -32,6 +33,7 @@ And finally, the last small method line is for the backlog, it will clear everyt
 This is the most basic version of 'text bulks' but you'll get to see many variations.
 
 `
+
 	DisableWindow();
 
 	PlayBGM( 1, "msys01", 128, 0 );
@@ -50,6 +52,7 @@ Normally, you'd think the sprites to be drawn first, but because of the last par
 There is a number of other parameters but I'll extend on those later on.
 
 `
+
 	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
 
 	OutputLine(NULL, "　待ち合わせ場所ではすでにレナと魅音が待っていた。",
@@ -64,6 +67,7 @@ Another simple line followed by a facial expression change, done by drawing the 
 Note that this time, the priority is kept so that the character is fully drawn before continuing.
 
 `
+
 	if (GetGlobalFlag(GADVMode)) { OutputLine("<color=#5ec69a>魅音</color>", NULL, "<color=#5ec69a>Mion</color>", NULL, Line_ContinueAfterTyping); }
 
 	ModPlayVoiceLS(3, 3, "ps3/s19/03/990300077", 256, TRUE);
