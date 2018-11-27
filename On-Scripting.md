@@ -85,7 +85,7 @@ Now that I explained most of it, this is what it looks like in action:
 
 https://www.youtube.com/watch?v=gDOm4B5PYoY
 
-As you will perhaps have noticed, there was already a bgm playing and a scene drawn. And that is because you need to always remember there is a continuity in the scripts that means you need to always remember or be aware of it.
+As you will have perhaps noticed, there was already a bgm playing and a scene drawn. That is because you need to always remember there is a continuity in the scripts and to be aware of it.
 # Sequencing Properly
 
 # What To Watch Out For
