@@ -87,7 +87,35 @@ https://www.youtube.com/watch?v=gDOm4B5PYoY
 
 As you will have perhaps noticed, there was already a bgm playing and a scene drawn. That is because you need to always remember there is a continuity in the scripts and to be aware of it.
 # Sequencing Properly
+And this is where the next point will lead us. It is important to understand that to make a scene, you have a good number of factors to take into consideration, and how each of the components are handled.
 
+The timing is also important, as you won't be able to make everything jump out; you need a proper entrance to it, but also a proper exit. Let's say for example, I want to have a music start playing and replace the current one, I'd have to make it fade out while playing the other on another channel, to have an incremential change as the old music fades out and the new starts, without a brutal cut.
+
+And unless it is for a specific usage, this applies to everything else. It is important to make it fluid so that you won't have a coldwater splash of "Wait, this happened weirdly!" that, well, isn't needed when you're trying to enjoy the story.
+
+Now we'll be looking at trying to build a simple waking up scene. We'll be considering that nothing happens beforehand but we'll still clean the text and musics in case, and then we'll start with slowly drawing a white scene while a bgm plays during the transition to 'introduce' the actual scene in case of remaining sprites or scenes, once that's done, we can draw the real scene and finish up by playing another bgm in addition to the first to make the sound ambience as the text starts.
+
+`
+	FadeOutBGM( 0, 0, FALSE );
+	FadeOutBGM( 1, 0, FALSE );
+	FadeOutBGM( 2, 0, FALSE );
+	ClearMessage();
+
+	PlayBGM( 2, "lsys22", 128, 0 );
+	DrawScene("white", 3000 );
+	DrawSceneWithMask("background/ma_j3_01", "m1", 0, 0, 3000 );
+	PlayBGM( 1, "msys06", 128, 0 );
+
+	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
+	OutputLine(NULL, "　倦怠感と頭痛。",
+		   NULL, "Weariness and a headache.", GetGlobalFlag(GLinemodeSp));
+	if (GetGlobalFlag(GADVMode)) { ClearMessage(); } else { OutputLineAll(NULL, "\n", Line_ContinueAfterTyping); }`
+
+The high time to draw the scenes is important to give the feeling of waking up, and you'll notice that it's these small things that are important to give a feeling of immersion as you go.
+
+There is many more things you can do in that regard, like shaking the screen while playing a loud sound to simulate a hit or as simple as drawing a facial expression to show the change in tone of a character.
+
+By using the various tools at disposition, you can make an impressive variety of effects to create quite immersive scenes.
 # What To Watch Out For
 
 # Commonly Used Tools
