@@ -95,21 +95,21 @@ And unless it is for a specific usage, this applies to everything else. It is im
 
 Now we'll be looking at trying to build a simple waking up scene. We'll be considering that nothing happens beforehand but we'll still clean the text and musics in case, and then we'll start with slowly drawing a white scene while a bgm plays during the transition to 'introduce' the actual scene in case of remaining sprites or scenes, once that's done, we can draw the real scene and finish up by playing another bgm in addition to the first to make the sound ambience as the text starts.
 
+`
+	FadeOutBGM( 0, 0, FALSE );
+	FadeOutBGM( 1, 0, FALSE );
+	FadeOutBGM( 2, 0, FALSE );
+	ClearMessage();
 
-`	FadeOutBGM( 0, 0, FALSE );`
-	`FadeOutBGM( 1, 0, FALSE );`
-	`FadeOutBGM( 2, 0, FALSE );`
-	`ClearMessage();`
+	PlayBGM( 2, "lsys22", 128, 0 );
+	DrawScene("white", 3000 );
+	DrawSceneWithMask("background/ma_j3_01", "m1", 0, 0, 3000 );
+	PlayBGM( 1, "msys06", 128, 0 );
 
-	`PlayBGM( 2, "lsys22", 128, 0 );`
-	`DrawScene("white", 3000 );`
-	`DrawSceneWithMask("background/ma_j3_01", "m1", 0, 0, 3000 );`
-	`PlayBGM( 1, "msys06", 128, 0 );`
-
-	`if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }`
-	`OutputLine(NULL, "　倦怠感と頭痛。",`
-		   `NULL, "Weariness and a headache.", GetGlobalFlag(GLinemodeSp));`
-	`if (GetGlobalFlag(GADVMode)) { ClearMessage(); } else { OutputLineAll(NULL, "\n", Line_ContinueAfterTyping); }`
+	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
+	OutputLine(NULL, "　倦怠感と頭痛。",
+		   NULL, "Weariness and a headache.", GetGlobalFlag(GLinemodeSp));
+	if (GetGlobalFlag(GADVMode)) { ClearMessage(); } else { OutputLineAll(NULL, "\n", Line_ContinueAfterTyping); }`
 
 The high time to draw the scenes is important to give the feeling of waking up, and you'll notice that it's these small things that are important to give a feeling of immersion as you go.
 
