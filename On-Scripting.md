@@ -49,7 +49,7 @@ Then, a music will start being played, and you'll see some magic at work while t
 
 Normally, you'd think the sprites to be drawn first, but because of the last parameter being put to FALSE, the sprites 'pass priority' and have the last method keeping priority having everything happen at the same time, and that's how the character sprites are not being erased by the DrawScene happening afterwards.
 
-There is a number of other parameters but I'll extend on those later on.
+There is a number of other parameters that should be researched and learnt about by looking around the wiki and seeing the effects.
 
 
 	if (GetGlobalFlag(GADVMode)) { OutputLineAll("", NULL, Line_ContinueAfterTyping); }
