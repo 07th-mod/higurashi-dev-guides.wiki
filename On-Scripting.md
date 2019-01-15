@@ -132,4 +132,27 @@ It also acts weirdly with sprite drawing, where several drawing can become porte
 
 In the end it'll rely mostly on the feel, the flow and testing it out, but hopefully all this'll help making it easier to start out.
 # Commonly Used Tools
-Finally I'll describe some of the most commonly used tools I use to make editing easier and faster:
+Finally I'll describe some of the most commonly used tools I use to make editing easier:
+
+	DrawBustshot(5, "black", 0, 0, 0, FALSE, 0, 0, 0, 0, 0, 0, 0, 25, 500, TRUE );
+
+This is a convenient tool if you need to draw effects, or to not have to change a scene. It's the main way to make multi layered effects. Though note that it's not used to draw character sprites. It has weak priority and can be added in a priority line. Note that there is a DrawSprite variant that is more prioritizing, and is able to change some things like the orientation, to be used in more technical scenes. But don't forget to avoid drawing it using a layer that is already used.
+
+
+	FadeOutBGM( 0, 300, FALSE );
+
+It's pretty straightforward, but still requires some attention. Whenever you start a bgm, you'll have to add a fade-out for it, and depending on where it has to stop, you will change the timing to make it blend with other transitions. Weak priority and rarely used alone.
+
+
+	OutputLineAll(NULL, "", Line_WaitForInput);
+
+It's mostlly used to write text, but it can be used to create pauses between effects, or if you want an effect to take place after a sentence but not continue afterwards.
+
+
+	Wait( 2000 );
+
+The backbone of every effect, despite being able to increase timing on a majority of methods, you'll be using this one very frequently to create delays and pauses, it structures a lot of sequencing and doesn't hold priority.
+
+	DrawScene("black", 500 );
+
+Often you'll have to change the background for scene, and this one is quite useful, but there's a few things to note. First, it's very priority hogging, it's usually what supports a priority line and you can add sprites to be drawn with it that way. It also disables the textbox(only answer arcs, don't forget to do it in question arcs) and most importantly, it cleans up the 'scene' by removing sprites and bustshots.
